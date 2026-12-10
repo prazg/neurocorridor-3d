@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="NeuroCorridor-3D — Zero-build, 100% browser-local stereotactic neuroanatomy, white-matter tractography, and neurosurgical corridor planning educational console.">
   <title>NeuroCorridor-3D · Stereotactic Neurosurgical Planning Sandbox</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -625,7 +626,7 @@
                 <strong>Drop <code>.nii</code> or <code>.nii.gz</code> MNI-152 Binary Mask</strong>
                 <span>or click to browse · Parsed strictly in browser memory (zero uploads)</span>
               </div>
-              <input id="nifti-file-input" type="file" accept=".nii,.gz,.nii.gz" hidden>
+              <input id="nifti-file-input" type="file" accept=".nii,.gz,.nii.gz" hidden aria-label="Upload local MNI-152 NIfTI binary mask" >
             </div>
             <div id="nifti-status-card" class="nifti-status-card" hidden aria-live="polite"></div>
           </div>

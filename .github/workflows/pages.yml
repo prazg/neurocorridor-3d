@@ -30,6 +30,16 @@ jobs:
       - name: Run stereotactic geometry and static hygiene verification
         run: python tests/verify_geometry.py
 
+      - name: Configure GitHub Pages
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@v6
+
+      - name: Upload static site artifact
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "."
+
   deploy:
     name: Deploy Static Site to GitHub Pages
     needs: verify
@@ -43,20 +53,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Create .nojekyll marker
-        run: touch .nojekyll
-
-      - name: Upload static site artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: "."
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
